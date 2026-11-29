@@ -35,8 +35,9 @@ def protein_cleaner():
     is_primary_gene = primary_gene["name_type"] == "primary"
     gene_map = primary_gene.loc[is_primary_gene, ["protein_id", "gene_name"]]
     gene_map = gene_map.drop_duplicates(subset=["protein_id"], keep="first")
+    gene_map["gene_name"] = gene_map["gene_name"].str.split(" ").str[0]
     protein_final = pd.merge(protein_final, gene_map, on = "protein_id", how = "left", validate = "one_to_one")
-    protein_final.to_csv("data\\uniprot_csv\\Protein_For_DB.csv", index=False)
+    protein_final.to_csv("data\\FINAL\\Protein_For_DB.csv", index=False)
 
 
 protein_cleaner()
