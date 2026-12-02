@@ -1,13 +1,10 @@
 
 BEGIN;
 
--- Remove the old four-parameter function.
--- Adding a parameter creates a different function
--- signature in PostgreSQL.
 
 DROP FUNCTION IF EXISTS
     "Data".find_nearest_neighbors(
-        TEXT, TEXT, INTEGER, TEXT
+        TEXT, TEXT, INTEGER, TEXT, INTEGER
     );
 
 
@@ -16,7 +13,8 @@ CREATE OR REPLACE FUNCTION "Data".find_nearest_neighbors(
     p_start_type TEXT,
     p_n INTEGER,
     p_target_type TEXT,
-    p_max_hops INTEGER DEFAULT 8
+    p_max_hops INTEGER DEFAULT 8,
+    p_graph_method TEXT DEFAULT 'B'
 )
 RETURNS TABLE (
     rank INTEGER,
@@ -79,6 +77,15 @@ BEGIN
     IF p_max_hops IS NULL OR p_max_hops <= 0 THEN
         RAISE EXCEPTION
             'max_hops must be a positive integer';
+    END IF;
+
+    p_graph_method := UPPER(TRIM(p_graph_method));
+
+    IF p_graph_method IS NULL
+    OR p_graph_method NOT IN ('A', 'B')
+    THEN
+        RAISE EXCEPTION
+            'graph_method must be A or B';
     END IF;
 
 
@@ -264,13 +271,36 @@ BEGIN
 
             FROM "Data".graph_edges_live e
 
-            WHERE e.source_type = current_node.node_type
-              AND e.source_id = current_node.node_id
+            WHERE p_graph_method = 'A'
+            AND e.source_type = current_node.node_type
+            AND e.source_id = current_node.node_id
+            AND (
+                current_node.hop_count + 1 < p_max_hops
+                OR e.target_type = p_target_type
+            )
 
-            ORDER BY
+            UNION ALL
+
+            SELECT
                 e.target_type,
                 e.target_id,
-                e.relationship_type
+                e.relationship_type,
+                e.weight
+
+            FROM "Data".graph_edges_materialized e
+
+            WHERE p_graph_method = 'B'
+            AND e.source_type = current_node.node_type
+            AND e.source_id = current_node.node_id
+            AND (
+                current_node.hop_count + 1 < p_max_hops
+                OR e.target_type = p_target_type
+            )
+
+            ORDER BY
+                target_type,
+                target_id,
+                relationship_type
 
         LOOP
 
@@ -399,7 +429,7 @@ $$;
 
 REVOKE EXECUTE ON FUNCTION
     "Data".find_nearest_neighbors(
-        TEXT, TEXT, INTEGER, TEXT, INTEGER
+        TEXT, TEXT, INTEGER, TEXT, INTEGER, TEXT
     )
 FROM PUBLIC, anon, authenticated;
 
