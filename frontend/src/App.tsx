@@ -8,6 +8,7 @@ import ProteinDetails from "./components/ProteinDetails";
 import ProteinExplorer from "./components/ProteinExplorer";
 import Sidebar from "./components/Sidebar";
 import type { Page } from "./types";
+import GraphExplorer from "./components/GraphExplorer";
 
 const pageCopy: Record<Page, { title: string; subtitle: string }> = {
   dashboard: {
@@ -26,6 +27,10 @@ const pageCopy: Record<Page, { title: string; subtitle: string }> = {
     title: "Search all records",
     subtitle: "Search across protein, domain, gene, disease and GO term records.",
   },
+  graph: {
+  title: "Graph Explorer",
+  subtitle: "Explore connections between proteins, genes, domains, diseases and GO terms.",
+},
 };
 
 export default function App() {
@@ -134,6 +139,8 @@ export default function App() {
               initialDomainId={selectedDomain}
               onOpenProtein={openProtein}
             />
+          ) : page === "graph" ? (
+            <GraphExplorer />
           ) : (
             <GlobalSearch
               query={searchText}

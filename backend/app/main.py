@@ -1,4 +1,5 @@
 import logging
+from app.graph_routes import router as graph_router
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,7 +14,9 @@ app = FastAPI(
     title="Protein Relationship Analyzer API",
     description="API for exploring protein, gene, disease, domain and GO data.",
     version="1.1.0",
+    
 )
+app.include_router(graph_router)
 
 app.add_middleware(
     CORSMiddleware,

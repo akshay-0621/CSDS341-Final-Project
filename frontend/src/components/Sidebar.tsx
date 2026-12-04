@@ -1,9 +1,11 @@
+
 import {
   Activity,
   Atom,
   Database,
   Dna,
   LayoutDashboard,
+  Network,
   Search,
 } from "lucide-react";
 import type { Page } from "../types";
@@ -22,10 +24,15 @@ const navigation: Array<{
   { label: "Overview", page: "dashboard", icon: LayoutDashboard },
   { label: "Proteins", page: "proteins", icon: Dna },
   { label: "Domains", page: "domains", icon: Atom },
+  { label: "Graph Explorer", page: "graph", icon: Network },
   { label: "Global search", page: "search", icon: Search },
 ];
 
-export default function Sidebar({ page, onNavigate, connection }: SidebarProps) {
+export default function Sidebar({
+  page,
+  onNavigate,
+  connection,
+}: SidebarProps) {
   return (
     <aside className="sidebar">
       <a
@@ -46,6 +53,7 @@ export default function Sidebar({ page, onNavigate, connection }: SidebarProps) 
       </a>
 
       <div className="sidebar-section-label">WORKSPACE</div>
+
       <nav className="primary-nav" aria-label="Main navigation">
         {navigation.map(({ label, page: target, icon: Icon }) => (
           <button
@@ -79,6 +87,7 @@ export default function Sidebar({ page, onNavigate, connection }: SidebarProps) 
           </div>
           <span className={`status-dot ${connection}`} />
         </div>
+
         <div className="sidebar-project">CSDS 341 · FINAL PROJECT</div>
       </div>
     </aside>

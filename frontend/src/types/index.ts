@@ -1,4 +1,4 @@
-export type Page = "dashboard" | "proteins" | "domains" | "search";
+export type Page = "dashboard" | "proteins" | "domains" | "search" | "graph";
 
 export interface ProteinSummary {
   protein_id: string;
@@ -137,4 +137,21 @@ export interface GlobalSearchResponse {
   genes: Array<Pick<Gene, "ensembl_gene_id" | "gene_name" | "description">>;
   diseases: Array<{ disease_id: string; disease_name: string | null; description: string | null }>;
   go_terms: GoTerm[];
+}
+
+export interface ReachableEntity {
+  entity_type: string;
+  entity_id: string;
+  hops: number;
+  path: unknown;
+}
+
+export interface ReachableEntitiesResponse {
+  start_id: string;
+  start_type: string;
+  max_hops: number;
+  target_type: string | null;
+  graph_method: "A" | "B";
+  count: number;
+  results: ReachableEntity[];
 }
