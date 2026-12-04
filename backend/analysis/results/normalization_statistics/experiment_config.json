@@ -1,0 +1,227 @@
+{
+  "base_models": [
+    "original",
+    "symmetric_mild",
+    "asymmetric_mild",
+    "logarithmic_mild",
+    "logarithmic_moderate",
+    "information_content"
+  ],
+  "variants": [
+    "none",
+    "minmax_all",
+    "percentile_all",
+    "minmax_except_pg",
+    "percentile_except_pg"
+  ],
+  "configurations": [
+    [
+      "original",
+      "none"
+    ],
+    [
+      "original",
+      "minmax_all"
+    ],
+    [
+      "original",
+      "percentile_all"
+    ],
+    [
+      "original",
+      "minmax_except_pg"
+    ],
+    [
+      "original",
+      "percentile_except_pg"
+    ],
+    [
+      "symmetric_mild",
+      "none"
+    ],
+    [
+      "symmetric_mild",
+      "minmax_all"
+    ],
+    [
+      "symmetric_mild",
+      "percentile_all"
+    ],
+    [
+      "symmetric_mild",
+      "minmax_except_pg"
+    ],
+    [
+      "symmetric_mild",
+      "percentile_except_pg"
+    ],
+    [
+      "asymmetric_mild",
+      "none"
+    ],
+    [
+      "asymmetric_mild",
+      "minmax_all"
+    ],
+    [
+      "asymmetric_mild",
+      "percentile_all"
+    ],
+    [
+      "asymmetric_mild",
+      "minmax_except_pg"
+    ],
+    [
+      "asymmetric_mild",
+      "percentile_except_pg"
+    ],
+    [
+      "logarithmic_mild",
+      "none"
+    ],
+    [
+      "logarithmic_mild",
+      "minmax_all"
+    ],
+    [
+      "logarithmic_mild",
+      "percentile_all"
+    ],
+    [
+      "logarithmic_mild",
+      "minmax_except_pg"
+    ],
+    [
+      "logarithmic_mild",
+      "percentile_except_pg"
+    ],
+    [
+      "logarithmic_moderate",
+      "none"
+    ],
+    [
+      "logarithmic_moderate",
+      "minmax_all"
+    ],
+    [
+      "logarithmic_moderate",
+      "percentile_all"
+    ],
+    [
+      "logarithmic_moderate",
+      "minmax_except_pg"
+    ],
+    [
+      "logarithmic_moderate",
+      "percentile_except_pg"
+    ],
+    [
+      "information_content",
+      "none"
+    ],
+    [
+      "information_content",
+      "minmax_all"
+    ],
+    [
+      "information_content",
+      "percentile_all"
+    ],
+    [
+      "information_content",
+      "minmax_except_pg"
+    ],
+    [
+      "information_content",
+      "percentile_except_pg"
+    ]
+  ],
+  "floor": 0.05,
+  "seed": 341,
+  "trials_per_connected_start_type": 1000,
+  "entity_counts": {
+    "Protein": 20429,
+    "Gene": 86411,
+    "Domain": 19998,
+    "GO_Term": 17392,
+    "Disease": 16963
+  },
+  "edge_counts": {
+    "Protein_Gene": 20143,
+    "Protein_Domain": 82341,
+    "Protein_GO": 219391,
+    "Domain_GO": 14155,
+    "Gene_Disease": 323186,
+    "Interaction": 106780
+  },
+  "relations": [
+    [
+      "Protein_Gene",
+      "Protein",
+      "Gene",
+      "protein_id",
+      "ensembl_gene_id",
+      0.05,
+      0.05,
+      0.05
+    ],
+    [
+      "Protein_Domain",
+      "Protein",
+      "Domain",
+      "protein_id",
+      "domain_id",
+      0.2,
+      0.05,
+      0.25
+    ],
+    [
+      "Protein_GO",
+      "Protein",
+      "GO_Term",
+      "protein_id",
+      "go_id",
+      0.25,
+      0.05,
+      0.35
+    ],
+    [
+      "Domain_GO",
+      "Domain",
+      "GO_Term",
+      "domain_id",
+      "go_id",
+      0.2,
+      0.05,
+      0.3
+    ],
+    [
+      "Gene_Disease",
+      "Gene",
+      "Disease",
+      "ensembl_gene_id",
+      "disease_id",
+      0,
+      0,
+      0
+    ],
+    [
+      "Interaction",
+      "Protein",
+      "Protein",
+      "protein1",
+      "protein2",
+      0,
+      0,
+      0
+    ]
+  ],
+  "levels": {
+    "mild": 0.5,
+    "moderate": 1.0,
+    "strong": 2.0
+  },
+  "percentile": "rescaled average ranks, ties preserved",
+  "constant_policy": "preserve original constant",
+  "path_sampling": "same policy as Step 3A: uniform connected start per type and uniform unvisited neighbor, simple paths"
+}

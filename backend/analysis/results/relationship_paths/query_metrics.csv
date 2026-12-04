@@ -1,0 +1,25 @@
+query,start_type,start_id,patterns,combine,allow_start_revisit,graph_method,results,matched_witnesses,median_client_ms,repeats,reference
+1,domain,IPR000308,"[['domain_go', 'protein_go']]",all,False,A,0,0,88.07866694405675,1,PASS
+1,domain,IPR000308,"[['domain_go', 'protein_go']]",all,False,B,0,0,71.98529224842787,1,PASS
+2,protein,P31946,"[['protein_domain', 'protein_domain']]",all,False,A,6,6,111.92312464118004,1,PASS
+2,protein,P31946,"[['protein_domain', 'protein_domain']]",all,False,B,6,6,69.01249988004565,1,PASS
+3,protein,P31946,"[['protein_go', 'protein_go']]",all,False,A,12278,12278,985.9184576198459,1,PASS
+3,protein,P31946,"[['protein_go', 'protein_go']]",all,False,B,12278,12278,997.4998747929931,1,PASS
+4,protein,P31946,"[['protein_domain', 'protein_domain'], ['protein_go', 'protein_go']]",all,False,A,6,12,559.4710828736424,1,PASS
+4,protein,P31946,"[['protein_domain', 'protein_domain'], ['protein_go', 'protein_go']]",all,False,B,6,12,418.9715003594756,1,PASS
+5,protein,P31946,"[['protein_domain', 'protein_domain'], ['protein_go', 'protein_go']]",any,False,A,12278,12284,1165.6167916953564,1,PASS
+5,protein,P31946,"[['protein_domain', 'protein_domain'], ['protein_go', 'protein_go']]",any,False,B,12278,12284,766.0580002702773,1,PASS
+6,protein,P31946,"[['protein_domain', 'protein_domain', 'protein_gene']]",all,False,A,6,6,116.48320779204369,1,PASS
+6,protein,P31946,"[['protein_domain', 'protein_domain', 'protein_gene']]",all,False,B,6,6,78.26999993994832,1,PASS
+7,protein,P31946,"[['protein_gene', 'gene_disease']]",all,False,A,0,0,131.89745834097266,1,PASS
+7,protein,P31946,"[['protein_gene', 'gene_disease']]",all,False,B,0,0,67.75891687721014,1,PASS
+8,protein,P31946,"[['interaction', 'protein_gene', 'gene_disease']]",all,False,A,1115,1115,193.59970791265368,1,PASS
+8,protein,P31946,"[['interaction', 'protein_gene', 'gene_disease']]",all,False,B,1115,1115,237.423166166991,1,PASS
+9,disease,MONDO_0979350,"[['gene_disease', 'gene_disease']]",all,False,A,23,23,153.62033294513822,1,PASS
+9,disease,MONDO_0979350,"[['gene_disease', 'gene_disease']]",all,False,B,23,23,72.98658275976777,1,PASS
+10,gene,ENSG00000166913,[['gene_disease']],all,False,A,0,0,71.27654133364558,1,PASS
+10,gene,ENSG00000166913,[['gene_disease']],all,False,B,0,0,65.57991681620479,1,PASS
+11,protein,P31946,"[['protein_domain', 'protein_domain']]",all,True,A,7,7,97.9959168471396,1,PASS
+11,protein,P31946,"[['protein_domain', 'protein_domain']]",all,True,B,7,7,66.71229191124439,1,PASS
+12,protein,P31946,"[['protein_gene', 'gene_disease', 'gene_disease', 'protein_gene']]",all,False,A,0,0,127.0984997972846,1,PASS
+12,protein,P31946,"[['protein_gene', 'gene_disease', 'gene_disease', 'protein_gene']]",all,False,B,0,0,67.4192076548934,1,PASS

@@ -1,0 +1,12 @@
+relationship,entity_type,edge_rows,expected_degree_sum,observed_degree_sum,passed
+Protein_Gene,Protein,20143,20143,20143,True
+Protein_Gene,Gene,20143,20143,20143,True
+Gene_Disease,Gene,323186,323186,323186,True
+Gene_Disease,Disease,323186,323186,323186,True
+Protein_Domain,Protein,82341,82341,82341,True
+Protein_Domain,Domain,82341,82341,82341,True
+Protein_GO,Protein,219391,219391,219391,True
+Protein_GO,GO_Term,219391,219391,219391,True
+Domain_GO,Domain,14155,14155,14155,True
+Domain_GO,GO_Term,14155,14155,14155,True
+Interaction,Protein,106780,213560,213560,True
