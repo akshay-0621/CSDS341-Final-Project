@@ -13,15 +13,11 @@ def reachable_entities(
     max_hops: int = Query(2, ge=0, le=10),
     target_type: str | None = Query(None),
     graph_method: str = Query("A", pattern="^[AB]$"),
-    limit: int = Query(10, ge=1, le=100),
 ):
     """
-    BFS traversal: find entities reachable within max_hops.
+    BFS traversal: find all entities reachable within max_hops.
     Target filtering is performed by the PostgreSQL function
     after traversal, not during traversal.
-
-    Results are ordered by hops, entity type, and entity ID,
-    then limited to the requested number of entities.
     """
 
     query = text("""
@@ -37,7 +33,6 @@ def reachable_entities(
             hops,
             entity_type COLLATE "C",
             entity_id COLLATE "C"
-        LIMIT :limit
     """)
 
     try:
@@ -50,7 +45,6 @@ def reachable_entities(
                     "max_hops": max_hops,
                     "target_type": target_type.lower() if target_type else None,
                     "graph_method": graph_method,
-                    "limit": limit,
                 },
             )
 
@@ -62,7 +56,6 @@ def reachable_entities(
             "max_hops": max_hops,
             "target_type": target_type,
             "graph_method": graph_method,
-            "limit": limit,
             "count": len(rows),
             "results": rows,
         }
