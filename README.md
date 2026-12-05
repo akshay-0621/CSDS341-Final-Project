@@ -2,6 +2,15 @@
 
 CSDS 341 Fall 2026 protein database application.
 
+#Links to our data : 
+https://platform.opentargets.org/downloads
+https://doi.org/10.1093/nar/gkaf1292
+https://string-db.org/cgi/download?sessionId=bcbEqNusKHo9&species_text=Homo+sapiens&settings_expanded=1&min_download_score=900&filter_redundant_pairs=0&delimiter_type=txt - Use protein network data (full network, scored links between proteins)
+https://www.uniprot.org/help/downloads (Use Reviewed (Swiss-Prot) XML download)
+https://www.ebi.ac.uk/training/online/courses/ensembl-quick-tour/getting-data-from-ensembl/download-data-from-the-ensembl-browser/
+
+#Link to our GitHub Repo - https://github.com/akshay-0621/CSDS341-Final-Project 
+
 ## Architecture
 
 The React frontend calls the FastAPI backend. FastAPI loads `DATABASE_URL` from `backend/.env` and queries the Supabase PostgreSQL database using SQLAlchemy. The Vite development server proxies `/api` requests to FastAPI on `127.0.0.1:8000`.
