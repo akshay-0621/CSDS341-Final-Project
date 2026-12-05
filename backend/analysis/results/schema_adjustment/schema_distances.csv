@@ -1,6 +1,0 @@
-source_type,Disease,Domain,Gene,GO_Term,Protein
-Disease,0,3,1,3,2
-Domain,3,0,2,1,1
-Gene,1,2,0,2,1
-GO_Term,3,1,2,0,1
-Protein,2,1,1,1,0

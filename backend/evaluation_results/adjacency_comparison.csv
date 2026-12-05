@@ -1,0 +1,2 @@
+A_median_ms,B_median_ms,speedup_A_over_B,A_median_planning_ms,B_median_planning_ms,A_median_shared_hits,B_median_shared_hits,adjacency_result_parity
+11.084,0.078,142.1025641025641,1.119,0.089,33,5,True

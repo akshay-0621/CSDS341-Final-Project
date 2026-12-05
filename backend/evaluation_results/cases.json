@@ -1,0 +1,1071 @@
+[
+  {
+    "algorithm": "adjacency",
+    "case": "P31946",
+    "sql": "SELECT target_type,target_id,relationship_type,weight FROM \"Data\".graph_edges_live WHERE source_type=%s AND source_id=%s",
+    "args": [
+      "protein",
+      "P31946"
+    ],
+    "graph": "A"
+  },
+  {
+    "algorithm": "adjacency",
+    "case": "P31946",
+    "sql": "SELECT target_type,target_id,relationship_type,weight FROM \"Data\".graph_edges_materialized WHERE source_type=%s AND source_id=%s",
+    "args": [
+      "protein",
+      "P31946"
+    ],
+    "graph": "B"
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "original",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "original",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "original",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "original",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "original",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "original",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "original",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "original",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "original",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "original",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "original",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "original",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "original",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "original",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "original",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "original",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "inverse-degree",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "inverse-degree",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "inverse-degree",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "inverse-degree",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "inverse-degree",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "inverse-degree",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "inverse-degree",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "inverse-degree",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "inverse-degree",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "inverse-degree",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "inverse-degree",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "inverse-degree",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "inverse-degree",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "inverse-degree",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "inverse-degree",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "inverse-degree",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "normalized",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "normalized",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "normalized",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "normalized",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "normalized",
+      "none"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "none",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "normalized",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "normalized",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "normalized",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "normalized",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "normalized",
+      "schema"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "schema",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "nearest",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "protein",
+      3,
+      "B",
+      "normalized",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "domain",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "domain",
+      3,
+      "B",
+      "normalized",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "nearest",
+    "case": "disease",
+    "sql": "SELECT * FROM \"Data\".find_nearest_neighbors(%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      10,
+      "disease",
+      3,
+      "B",
+      "normalized",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 10
+  },
+  {
+    "algorithm": "connecting",
+    "case": "protein:P27348",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "P27348",
+      "protein",
+      5,
+      3,
+      "B",
+      "normalized",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "connecting",
+    "case": "domain:IPR000308",
+    "sql": "SELECT * FROM \"Data\".find_connecting_paths(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "IPR000308",
+      "domain",
+      5,
+      3,
+      "B",
+      "normalized",
+      "neighborhood"
+    ],
+    "graph": "B",
+    "weight": "normalized",
+    "adjustment": "neighborhood",
+    "hops": 3,
+    "n": 5
+  },
+  {
+    "algorithm": "bfs",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_reachable_entities(%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      1,
+      "protein",
+      "B"
+    ],
+    "graph": "B",
+    "hops": 1
+  },
+  {
+    "algorithm": "bfs",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_reachable_entities(%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      2,
+      "protein",
+      "B"
+    ],
+    "graph": "B",
+    "hops": 2
+  },
+  {
+    "algorithm": "bfs",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_reachable_entities(%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      3,
+      "protein",
+      "B"
+    ],
+    "graph": "B",
+    "hops": 3
+  },
+  {
+    "algorithm": "bfs",
+    "case": "protein",
+    "sql": "SELECT * FROM \"Data\".find_reachable_entities(%s,%s,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      4,
+      "protein",
+      "B"
+    ],
+    "graph": "B",
+    "hops": 4
+  },
+  {
+    "algorithm": "relationship",
+    "case": "shared_domain",
+    "sql": "SELECT * FROM \"Data\".find_relationship_paths(%s,%s,%s::jsonb,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "[[\"protein_domain\", \"protein_domain\"]]",
+      "all",
+      "B",
+      false
+    ],
+    "graph": "B",
+    "combine": "all"
+  },
+  {
+    "algorithm": "relationship",
+    "case": "shared_go",
+    "sql": "SELECT * FROM \"Data\".find_relationship_paths(%s,%s,%s::jsonb,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "[[\"protein_go\", \"protein_go\"]]",
+      "all",
+      "B",
+      false
+    ],
+    "graph": "B",
+    "combine": "all"
+  },
+  {
+    "algorithm": "relationship",
+    "case": "domain_AND_GO",
+    "sql": "SELECT * FROM \"Data\".find_relationship_paths(%s,%s,%s::jsonb,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "[[\"protein_domain\", \"protein_domain\"], [\"protein_go\", \"protein_go\"]]",
+      "all",
+      "B",
+      false
+    ],
+    "graph": "B",
+    "combine": "all"
+  },
+  {
+    "algorithm": "relationship",
+    "case": "domain_OR_GO",
+    "sql": "SELECT * FROM \"Data\".find_relationship_paths(%s,%s,%s::jsonb,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "[[\"protein_domain\", \"protein_domain\"], [\"protein_go\", \"protein_go\"]]",
+      "any",
+      "B",
+      false
+    ],
+    "graph": "B",
+    "combine": "any"
+  },
+  {
+    "algorithm": "relationship",
+    "case": "shared_domain_gene",
+    "sql": "SELECT * FROM \"Data\".find_relationship_paths(%s,%s,%s::jsonb,%s,%s,%s)",
+    "args": [
+      "P31946",
+      "protein",
+      "[[\"protein_domain\", \"protein_domain\", \"protein_gene\"]]",
+      "all",
+      "B",
+      false
+    ],
+    "graph": "B",
+    "combine": "all"
+  }
+]

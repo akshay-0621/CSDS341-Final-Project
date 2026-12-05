@@ -15,6 +15,7 @@ The frontend never connects directly to PostgreSQL.
 - **Frontend:** React, TypeScript, Vite
 - **Backend:** Python, FastAPI, SQLAlchemy
 - **Database:** PostgreSQL (Supabase)
+        DATABASE_URL=postgresql://postgres.uelizkwryjqnxfevbtow:akshayiyer12345@aws-1-us-west-2.pooler.supabase.com:5432/postgres?sslmode=require
 
 ## Run Locally
 
