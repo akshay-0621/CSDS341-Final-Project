@@ -4,34 +4,45 @@ CSDS 341 Fall 2026 protein database application.
 
 ## Architecture
 
-The React frontend calls the existing FastAPI backend. FastAPI loads `DATABASE_URL`
-from `backend/.env` and queries the existing Supabase PostgreSQL database using
-SQLAlchemy. The Vite development server proxies `/api` requests to FastAPI on
-`127.0.0.1:8000`. Database credentials belong only in the backend environment;
-do not place them in frontend variables or commit `backend/.env`.
+The React frontend calls the FastAPI backend. FastAPI loads `DATABASE_URL` from `backend/.env` and queries the Supabase PostgreSQL database using SQLAlchemy. The Vite development server proxies `/api` requests to FastAPI on `127.0.0.1:8000`.
 
-All 11 tables in the current `Data` schema have RLS enabled and no table policies.
-The existing backend database role has `SELECT` access and bypasses RLS, which is
-why server-side queries work; the frontend never connects to PostgreSQL directly.
-Keep this connection server-only. If changing the database role or deploying to a
-different environment, configure a least-privilege read-only role and appropriate
-read policies rather than disabling RLS.
+Database credentials belong only in the backend environment. Do not place them in frontend variables or commit `backend/.env`.
 
-## Run locally
+The frontend never connects directly to PostgreSQL.
 
-Set `DATABASE_URL` in the ignored `backend/.env` file to the project's Supabase
-PostgreSQL connection string. Then start the backend:
+## Technology Stack
+
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Python, FastAPI, SQLAlchemy
+- **Database:** PostgreSQL (Supabase)
+
+## Run Locally
+
+### 1. Configure the database
+
+Create a `backend/.env` file and add the project's Supabase PostgreSQL connection string:
+
+```env
+DATABASE_URL=your_supabase_postgresql_connection_string
+```
+
+Do not commit this file or share database credentials publicly.
+
+### 2. Start the backend
+
+Open a terminal in the project root:
 
 ```bash
 cd backend
 python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Using `python -m uvicorn` ensures the server uses the same Python environment
-where `python -m pip` installed the backend dependencies.
+Keep this terminal running.
 
-In another terminal, start the frontend:
+### 3. Start the frontend
+
+Open a second terminal in the project root:
 
 ```bash
 cd frontend
@@ -39,18 +50,38 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. Check <http://localhost:8000/api/health> to verify
-that FastAPI can reach Supabase. The frontend displays an API error if the backend
-or database is unavailable; it does not substitute sample records.
+Keep this terminal running too.
 
-## Database-backed features
+### 4. Open the application
 
-- Dashboard statistics and representative protein records.
-- Paginated protein search by accession, gene, and protein name.
-- Protein sequence, gene, domain, GO, disease-link, and interaction details.
-- InterPro domain search and linked protein records.
-- Global search across proteins, domains, genes, disease records, and GO terms.
+Open the following URL in your browser:
 
-The API uses the existing `Data` schema and its current tables. The live schema
-does not contain protein feature, organism, or subcellular-location fields; these
-are reported as unavailable rather than inferred or mocked.
+**http://localhost:5173**
+
+### 5. Check the backend
+
+- API health check: http://localhost:8000/api/health
+- Interactive API documentation: http://localhost:8000/docs
+
+## Application Features
+
+- **Dashboard:** Displays database statistics and representative protein records.
+- **Protein Explorer:** Search proteins by accession, gene, and protein name; inspect protein details and relationships.
+- **Domain Explorer:** Search InterPro domains and view associated proteins.
+- **Graph Explorer:** Explore relationships between entities using bounded graph traversal.
+- **Global Search:** Search across supported entity types, including proteins, domains, genes, diseases, and GO terms.
+
+## Troubleshooting
+
+- **Database connection error:** Verify that `backend/.env` contains the correct `DATABASE_URL`.
+- **Missing Python packages:** Run `python -m pip install -r requirements.txt` from the backend directory.
+- **Frontend cannot connect:** Make sure the backend is running on port 8000.
+- **Port already in use:** Check whether another server is already running before starting another instance.
+
+## Stopping the Application
+
+Press `Control + C` in each terminal running the backend and frontend to stop the servers.
+
+---
+
+**Note:** The application requires access to the project's Supabase PostgreSQL database. Cloning the repository does not provide database credentials.
